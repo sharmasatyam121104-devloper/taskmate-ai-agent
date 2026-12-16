@@ -1,5 +1,5 @@
 import { Router } from "express";
-import checkAuth from "../../middeleware/auth.middleware.js";
+import checkAuth from "../../middleware/auth.middleware.js";
 import { createTask, deleteTask, fetchAllTask, fetchTaskById, searchTasks, updateTask } from "./task.controller.js";
 
 const TaskRouter = Router()

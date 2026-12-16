@@ -1,6 +1,6 @@
 import { Router } from "express";
 import { login, logout, me, signup } from "./user.controller.js";
-import checkAuth from "../../middeleware/auth.middleware.js";
+import checkAuth from "../../middleware/auth.middleware.js";
 
 const UserRouter = Router();
 

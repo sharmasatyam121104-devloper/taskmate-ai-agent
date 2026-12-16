@@ -25,13 +25,13 @@ const checkAuth = async(req: Request, res: Response, next: NextFunction)=>{
     } 
     catch (error) {
         if(error instanceof Error){
-            console.log(`Errours ocuurs during the auth middleware. ERROR:${error.message}`)
+            console.log(`Error occurred during the auth middleware. ERROR:${error.message}`)
 
             return res.status(401).json({
                 success: false,
                 message: "Authentication required. Please login."
             });
-        }    
+        }
     }
 }
 

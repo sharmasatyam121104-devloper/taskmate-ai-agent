@@ -1,5 +1,5 @@
 import { Router } from "express";
-import checkAuth from "../../middeleware/auth.middleware.js";
+import checkAuth from "../../middleware/auth.middleware.js";
 import { createNote, deleteNotesBYId, getAllNotes, getNotesById, searchNotes, updateNotesById } from "./notes.controller.js";
 
 const NotesRouter = Router()

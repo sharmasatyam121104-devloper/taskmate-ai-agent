@@ -5,10 +5,10 @@ interface NoteInterface {
     title: string
     description: string
     content: string
-    status: "open" | "upadted" | "archived"
+    status: "open" | "updated" | "archived"
     createdBy: Types.ObjectId
     createdAt: Date
-    upadtedAt: Date
+    updatedAt: Date
 }
 
 const noteSchema = new Schema<NoteInterface>({

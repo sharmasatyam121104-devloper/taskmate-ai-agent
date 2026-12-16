@@ -16,11 +16,11 @@ const connectDB = async()=>{
 
         await mongoose.connect(urlString)
 
-        console.log(`DB Connceted: ${dbName}`)
+        console.log(`DB Connected: ${dbName}`)
     } 
     catch (error) {
         if(error instanceof Error){
-            console.log(`Error occur durings DB connction, ERROR:${error.message}`)    
+            console.log(`Error occurred during DB connection, ERROR:${error.message}`)    
             process.exit(1)
         }
     }

@@ -12,7 +12,7 @@ interface TaskInterface {
     updatedAt: Date
 }
 
-const taskSchma = new Schema<TaskInterface>({
+const taskSchema = new Schema<TaskInterface>({
 
     title: {
         type: String,
@@ -37,7 +37,7 @@ const taskSchma = new Schema<TaskInterface>({
     status: {
         type: String,
         enum: ["todo", "inProgress", "completed"],
-        default: null
+        default: "todo"
     },
     createdBy: {
         type: Types.ObjectId,
@@ -47,6 +47,6 @@ const taskSchma = new Schema<TaskInterface>({
 
 },{timestamps: true})
 
-const TaskModel: Model<TaskInterface> = model<TaskInterface>("Task", taskSchma)
+const TaskModel: Model<TaskInterface> = model<TaskInterface>("Task", taskSchema)
 
 export default TaskModel;

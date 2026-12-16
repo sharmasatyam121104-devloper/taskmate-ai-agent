@@ -21,9 +21,11 @@ app.use(morgan("dev"))
 import UserRouter from "./module/user/user.route.js"
 import NotesRouter from "./module/notes/notes.route.js"
 import TaskRouter from "./module/task/task.route.js"
+import AiRouter from "./module/ai/ai.route.js"
 app.use('/user', UserRouter)
 app.use('/notes', NotesRouter)
 app.use('/task', TaskRouter)
+app.use('/ai-chat', AiRouter)
 
 app.use((req: Request, res: Response) => {
     res.status(404).json({
