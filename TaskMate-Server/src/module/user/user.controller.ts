@@ -4,7 +4,8 @@ export const signup = async (req: any, res: any) => {
   try {
     const result = await signupService(req.body);
     return res.status(result.status).json(result.body);
-  } catch (err) {
+  } 
+  catch (err) {
     const errorMessage = err instanceof Error ? err.message : "Something went wrong";
     const finalMessage = `Error occurred during signup: ${errorMessage}`;
     console.log(finalMessage);
@@ -25,7 +26,8 @@ export const login = async (req: any, res: any) => {
       });
     }
     return res.status(result.status).json(result.body);
-  } catch (err) {
+  } 
+  catch (err) {
     const errorMessage = err instanceof Error ? err.message : "Something went wrong";
     const finalMessage = `Error occurred during login: ${errorMessage}`;
     console.log(finalMessage);
@@ -43,7 +45,8 @@ export const logout = async (req: any, res: any) => {
       path: "/"
     });
     return res.status(result.status).json(result.body);
-  } catch (err) {
+  } 
+  catch (err) {
     const errorMessage = err instanceof Error ? err.message : "Something went wrong";
     const finalMessage = `Error occurred during logout: ${errorMessage}`;
     console.log(finalMessage);
@@ -53,9 +56,10 @@ export const logout = async (req: any, res: any) => {
 
 export const me = async (req: any, res: any) => {
   try {
-    const result = await meService(req.user?.email);
+    const result = await meService(req.user?.userId);
     return res.status(result.status).json(result.body);
-  } catch (err) {
+  } 
+  catch (err) {
     const errorMessage = err instanceof Error ? err.message : "Something went wrong";
     const finalMessage = `Error occurred during fetching profile: ${errorMessage}`;
     console.log(finalMessage);

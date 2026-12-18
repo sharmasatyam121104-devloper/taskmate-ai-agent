@@ -1,6 +1,7 @@
 import Groq from "groq-sdk";
 import { tools } from "./ai.tool.js";
 import { functions } from "./ai.function.js";
+import { ASSISTANT_SYSTEM_PROMPT } from "./prompts/assistant.prompt.js";
 
 const apiKey = process.env.GROQ_API_KEY
 if(!apiKey){
@@ -11,9 +12,9 @@ const client = new Groq({apiKey})
 
 export const aiChatService = async (prompt: string, userId: string) => {
 
-            const result = client.chat.completions.create({
+        const result = client.chat.completions.create({
             model: `openai/gpt-oss-120b`,
-            messages: [{role: "user", content: prompt}],
+            messages: [{role: "system", content: ASSISTANT_SYSTEM_PROMPT},{role: "user", content: prompt}],
             tools: tools
         })
 
