@@ -44,6 +44,17 @@ export const updateTaskService = async (id: any, data: any, userId: any) => {
     return { status: 400, body: { success: false, data: null, message: "Task ID is required" } };
   }
 
+  if (!data.description || !data.dueDate || !data.priority || !data.status) {
+      return {
+          status: 400,
+          body: {
+              success: false,
+              data: null,
+              message: "All fields are required"
+          }
+      };
+  }
+
   const task = await TaskModel.findOneAndUpdate(
     { _id: id, createdBy: userId },
     { description: data.description, dueDate: data.dueDate, priority: data.priority, status: data.status },

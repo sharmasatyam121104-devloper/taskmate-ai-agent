@@ -1,7 +1,7 @@
 ﻿import NoteModel from "./notes.model.js";
 
 export const createNoteService = async (data: any, userId: any) => {
-  
+
   const note = await NoteModel.create({
     title: data.title,
     description: data.description,
@@ -38,6 +38,10 @@ export const getNotesByIdService = async (id: any, userId: any) => {
 export const updateNotesByIdService = async (id: any, data: any, userId: any) => {
   if (!id) {
     return { status: 400, body: { success: false, data: null, message: "Note ID is required" } };
+  }
+
+  if(!data.content || !data.description){
+    return  { status: 400, body: { success: false, data: null, message: "content and description both are required." } };
   }
 
   const notes = await NoteModel.findOneAndUpdate(
