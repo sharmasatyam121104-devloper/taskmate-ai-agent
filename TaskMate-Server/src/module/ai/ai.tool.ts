@@ -35,7 +35,7 @@
       parameters: {
         type: "object",
         properties: {
-          id: { type: "string", description: "Id of the note" }
+          id: { type: "string", description: "Mongo id of the note. Do not send title in id" }
         },
         required: ["id"]
       }
@@ -61,7 +61,7 @@
       parameters: {
         type: "object",
         properties: {
-          id: { type: "string", description: "Id of the note" }
+          id: { type: "string", description: "Mongo id of the note. Do not send title in id" }
         },
         required: ["id"]
       }
@@ -85,11 +85,11 @@
     type: "function",
     function: {
       name: "updateNotesByIdService",
-      description: "Update a note by its id",
+      description: "Update a note by its id. Title cannot be updated. Only description and content can be updated.",
       parameters: {
         type: "object",
         properties: {
-          id: { type: "string", description: "Id of the note" },
+          id: { type: "string", description: "Mongo id of the note. Do not send title in id" },
           data: {
             type: "object",
             description: "Fields to update",
@@ -113,8 +113,8 @@
         properties: {
           title: { type: "string", description: "Title of the task" },
           description: { type: "string", description: "Description of the task" },
-          dueDate: { type: "string", description: "Due date of the task" },
-          priority: { type: "string", description: "Priority of the task: low, medium, or high" }
+          dueDate: { type: "string", description: "Due date in YYYY-MM-DD format, example 2026-12-19" },
+          priority: { type: "string", enum: ["low", "medium", "high"], description: "Priority of the task" }
         },
         required: ["title", "description", "dueDate", "priority"]
       }
@@ -128,7 +128,7 @@
       parameters: {
         type: "object",
         properties: {
-          id: { type: "string", description: "Id of the task" }
+          id: { type: "string", description: "Mongo id of the task. Do not send title in id" }
         },
         required: ["id"]
       }
@@ -164,19 +164,19 @@
     type: "function",
     function: {
       name: "updateTaskService",
-      description: "Update a task by its id",
+      description: "Update a task by its id. Title cannot be updated. Only description, dueDate, priority and status can be updated.",
       parameters: {
         type: "object",
         properties: {
-          id: { type: "string", description: "Id of the task" },
+          id: { type: "string", description: "Mongo id of the task. Do not send title in id" },
           data: {
             type: "object",
             description: "Fields to update",
             properties: {
               description: { type: "string", description: "New description of the task" },
-              dueDate: { type: "string", description: "New due date of the task" },
-              priority: { type: "string", description: "New priority: low, medium, or high" },
-              status: { type: "string", description: "New status: todo, inProgress, or completed" }
+              dueDate: { type: "string", description: "Due date in YYYY-MM-DD format, example 2026-12-19" },
+              priority: { type: "string", enum: ["low", "medium", "high"], description: "Priority of the task" },
+              status: { type: "string", enum: ["todo", "inProgress", "completed"], description: "New status of the task" },
             }
           }
         },
