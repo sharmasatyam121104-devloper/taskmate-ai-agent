@@ -80,7 +80,7 @@ export const CONFIRMATION_PHRASES: string[] = [
     "हटा दो",
     "मिटा दो",
     "हाँ हटा दो",
-    "हाँ डिलीट कर दो",
+    "हाँ डिलीट कर do",
     "पक्का डिलीट करो",
 
     // Hinglish
@@ -98,42 +98,24 @@ export const CONFIRMATION_PHRASES: string[] = [
     "haan proceed karo"
 ];
 
+const CANCEL_PHRASES: string[] = [
+    "no",
+    "nahi",
+    "nahin",
+    "cancel",
+    "cancel kar do",
+    "rehne do",
+    "mat karo",
+    "nahi karna",
+    "ruk jao",
+    "stop",
+    "नहीं",
+    "रहने दो",
+    "मत करो"
+];
 
-export const aiAgentChatService = async(prompt: string, userId: string)=>{
+const runAgentLoop = async (messages: any[], userId: string)=>{
     let data;
-
-    const normalisedPrompt = prompt.toLocaleLowerCase()
-        .trim()
-        .replace(/[.,!?।]/g, "")
-        .replace(/\s+/g, " ");
-
-    if(CONFIRMATION_PHRASES.includes(normalisedPrompt)){
-        if(pendingDelete[userId]){
-            const functionName = pendingDelete[userId].functionName
-            const args = pendingDelete[userId].args
-            const timeDifference = Date.now() - pendingDelete[userId].time
-
-            if(timeDifference > 60*1000){
-                data ="Time over, please say delete again"
-                delete pendingDelete[userId]
-            }
-            else if(functions[functionName] ){
-                const result = await functions[functionName](args, userId)
-                data = result.body.data
-                delete pendingDelete[userId]
-            }
-            else{
-                data = "function not found"
-            }
-            return { status: 200, body: { success: true, message: "Ai chat response get  successfully", data } };
-        }
-    }
-    
-
-    const messages: any[] = [
-        {role: "system", content: AGENT_SYSTEM_PROMPT},
-        {role: "user", content: prompt}
-    ];
 
     for(let step = 0; step < 5; step++){
         const result = await client.chat.completions.create({
@@ -154,9 +136,9 @@ export const aiAgentChatService = async(prompt: string, userId: string)=>{
             const functionName = tool?.function.name as keyof typeof functions
             const args = JSON.parse(tool?.function.arguments || "{}")
 
-            
             if(functionName.includes("delete")){
-                pendingDelete[userId] = {functionName, args, time: Date.now()}
+                messages.push(agentMessage)
+                pendingDelete[userId] = {functionName, args, time: Date.now(), messages, toolId: tool.id}
                 data = `Are you sure...you want to delete it, then type "yes", "ha" `
                 break;
             }
@@ -171,6 +153,62 @@ export const aiAgentChatService = async(prompt: string, userId: string)=>{
             })
         }
     }
+
+    return data;
+}
+
+export const aiAgentChatService = async(prompt: string, userId: string)=>{
+    let data;
+
+    const normalisedPrompt = prompt.toLocaleLowerCase()
+        .trim()
+        .replace(/[.,!?।]/g, "")
+        .replace(/\s+/g, " ");
+
+    if(CONFIRMATION_PHRASES.includes(normalisedPrompt)){
+        if(pendingDelete[userId]){
+            const pending = pendingDelete[userId]
+            const timeDifference = Date.now() - pending.time
+
+            if(timeDifference > 60*1000){
+                data ="Time over, please say delete again"
+                delete pendingDelete[userId]
+            }
+            else if(functions[pending.functionName]){
+                const result = await functions[pending.functionName](pending.args, userId)
+
+                const messages = pending.messages
+                messages.push({
+                    role: "tool",
+                    tool_call_id: pending.toolId,
+                    content: JSON.stringify(result.body.data)
+                })
+                delete pendingDelete[userId]
+
+                data = await runAgentLoop(messages, userId)
+            }
+            else{
+                data = "function not found"
+                delete pendingDelete[userId]
+            }
+            return { status: 200, body: { success: true, message: "Ai chat response get  successfully", data } };
+        }
+    }
+
+    if(CANCEL_PHRASES.includes(normalisedPrompt) && pendingDelete[userId]){
+        delete pendingDelete[userId]
+        data = "Theek hai, delete cancel kar diya."
+        return { status: 200, body: { success: true, message: "Ai chat response get  successfully", data } };
+    }
+
+    delete pendingDelete[userId]
+
+    const messages: any[] = [
+        {role: "system", content: AGENT_SYSTEM_PROMPT},
+        {role: "user", content: prompt}
+    ];
+
+    data = await runAgentLoop(messages, userId)
 
     return { status: 200, body: { success: true, message: "Ai chat response get  successfully", data } };
 }
