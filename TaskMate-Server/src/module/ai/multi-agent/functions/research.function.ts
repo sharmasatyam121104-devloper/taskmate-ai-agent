@@ -26,7 +26,7 @@ export const searchWeb = async (args: any, userId: string)=>{
     return data.results.map((result: any)=>({
         title: result.title,
         url: result.url,
-        content: result.content?.slice(0,500)
+        content: result.content?.slice(0,300)
     }))
 }
 
