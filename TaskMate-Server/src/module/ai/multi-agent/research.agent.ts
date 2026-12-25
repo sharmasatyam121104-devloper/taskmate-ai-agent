@@ -9,6 +9,6 @@ export const researchAgent = async (prompt: string, userId: string)=>{
         {role: "user", content: prompt}
     ];
 
-    const data = await runAgentLoop(messages, userId, researchTools, researchFunctions)
+    const data = await runAgentLoop(messages, userId, researchTools, researchFunctions, 2)
     return data;
 }
