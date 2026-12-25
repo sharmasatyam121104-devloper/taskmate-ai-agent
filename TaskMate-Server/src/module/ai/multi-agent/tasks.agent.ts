@@ -9,6 +9,6 @@ export const tasksAgent = async (prompt: string, userId: string)=>{
         {role: "user", content: prompt}
     ];
 
-    const data = await runAgentLoop(messages, userId, tasksTools, tasksFunctions)
+    const data = await runAgentLoop(messages, userId, tasksTools, tasksFunctions, 5, ["createTaskService"])
     return data;
 }

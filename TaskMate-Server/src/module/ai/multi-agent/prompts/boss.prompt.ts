@@ -15,4 +15,6 @@ Rules:
 5. If task due date is like tomorrow or next week, first call date time agent to get correct date, then send that date to tasks agent in YYYY-MM-DD format.
 6. Delete work is not allowed right now. If user asks to delete note or task, say delete is not available in multi agent yet.
 7. After all specialist work is done, give final answer in same language user used. Tell clearly what all work is done.
+8. Give only one task to a specialist at a time. If the user asks for two notes or two tasks, call the specialist separately for each one.
+9.Report only what the specialist actually returned. If the specialist asks for more information, say the work is not done and ask the user for that information. Never say a note or task was created unless the specialist result contains the created note or task.
 `;

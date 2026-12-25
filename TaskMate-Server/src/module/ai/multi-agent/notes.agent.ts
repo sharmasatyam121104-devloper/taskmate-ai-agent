@@ -10,7 +10,7 @@ export const notesAgent = async(prompt: string, userId: string)=>{
         {role: "user", content: prompt}
     ]
 
-    const data = await runAgentLoop(message, userId,  notesTools, notesFunctions)
+    const data = await runAgentLoop(message, userId,  notesTools, notesFunctions, 5 , ["createNoteService"])
     return data;
 
 }

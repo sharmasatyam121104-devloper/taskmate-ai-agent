@@ -7,7 +7,7 @@ if(!apiKey){
 
 const client = new Groq({apiKey})
 
-export const runAgentLoop = async(messages: any[], userId: string, agentTools: any[], agentFunctions: any, maxSteps: number = 5)=>{
+export const runAgentLoop = async(messages: any[], userId: string, agentTools: any[], agentFunctions: any, maxSteps: number = 5, stopAfterTools: string[] = [])=>{
     let data;
     console.log("AGENT LOOP maxSteps", maxSteps)
 
@@ -45,6 +45,12 @@ export const runAgentLoop = async(messages: any[], userId: string, agentTools: a
 
         if(resultData && resultData.body){
             resultData = resultData.body.data
+        }
+
+        if(stopAfterTools.includes(functionName)){
+            console.log("STOP AFTER TOOL", functionName, "final bolne wali call band")
+            data = JSON.stringify(resultData ?? "Tool returned no data")
+            break;
         }
 
         messages.push(agentMessage)

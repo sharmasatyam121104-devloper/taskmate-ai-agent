@@ -1,19 +1,21 @@
 ﻿import TaskModel from "./task.model.js";
 
 export const createTaskService = async (data: any, userId: any) => {
-  if (!data.title || !data.description || !data.dueDate || !data.priority) {
-    return { status: 400, body: { success: false, data: null, message: "All fields are required" } };
+  if (!data.title || !data.dueDate) {
+    return { status: 400, body: { success: false, data: null, message: "Title and due date are required" } };
   }
-  
-  if (data.priority !== "low" && data.priority !== "medium" && data.priority !== "high") {
+
+  const priority = data.priority || "medium";
+
+  if (priority !== "low" && priority !== "medium" && priority !== "high") {
     return { status: 400, body: { success: false, data: null, message: "Invalid priority. Use low, medium or high" } };
   }
 
   const task = await TaskModel.create({
     title: data.title,
-    description: data.description,
+    description: data.description || "",
     dueDate: data.dueDate,
-    priority: data.priority,
+    priority: priority,
     createdBy: userId
   });
 
